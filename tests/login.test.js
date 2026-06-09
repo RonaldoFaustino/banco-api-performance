@@ -8,6 +8,11 @@ import { check } from 'k6';
 export const options = {
   // Define the number of iterations for the test
   iterations: 20,
+
+  thresholds:{
+    http_req_duration: ['p(90)<3', 'max<3'],
+    http_req_failed: ['rate<0.01']
+  } 
 };
 
 
