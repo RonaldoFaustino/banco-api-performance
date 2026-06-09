@@ -2,6 +2,7 @@
 import http from 'k6/http';
 // Import the sleep function to introduce delays. From this point, you can use the `sleep` function to introduce delays in your test script.
 import { sleep } from 'k6';
+import { check } from 'k6';
 
 
 export const options = {
@@ -27,7 +28,15 @@ export default function () {
 
   const resposta =  http.post(url, payload, params);
 
+  check(resposta, {
+    'Validar status 200': (r) => r.status === 200,
+    'Validar que o Token é String': (r) => typeof(r.json().token) == 'string'
+  });
+  
+
   console.log(resposta)
+
+  
 
   // Sleep for 1 second to simulate real-world usage
   sleep(0.5);
