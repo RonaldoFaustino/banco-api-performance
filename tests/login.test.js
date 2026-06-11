@@ -4,6 +4,7 @@ import http from 'k6/http';
 import { sleep } from 'k6';
 import { check } from 'k6';
 
+const postLogin = JSON.parse(open('../fixtures/postLogin.json'))
 
 export const options = {
   // Define the number of iterations for the test
@@ -28,10 +29,12 @@ export const options = {
 export default function () {
   // Make a GET request to the target URL
   const url = 'http://localhost:3000/login';
-  const payload = JSON.stringify({
-    username: 'julio.lima',
-    senha: '123456',
-  });
+  
+  const payload = JSON.stringify(postLogin)
+  // ({
+  //   username: 'julio.lima',
+  //   senha: '123456',
+  // });
 
   const params = {
     headers: {
