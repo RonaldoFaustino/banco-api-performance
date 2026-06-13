@@ -1,16 +1,17 @@
 import http from "k6/http";
 import { sleep, check } from "k6";
 import { obterToken } from "../helpers/autenticacao.js";
+import { baseUrl } from '../utils/variaveis.js';
 
 
 export const options = {
-  iterations: 1,
+  iterations: 100,
 };
 
 export default function () {
   const token = obterToken();
 
-  const url = "http://localhost:3000/transferencias";
+  const url = baseUrl() + '/transferencias';
 
   const payload = JSON.stringify({
     contaOrigem: 1,
@@ -31,6 +32,7 @@ export default function () {
   console.log('Body:', resposta.body);
 
   
-  check(resposta, { "status is 201": (res) => res.status === 201 });
+  check(resposta, { "status is 201": (res) => res.status === 201, 
+                    "Transferência realizada com sucesso.": (res) => res.json('message') == "Transferência realizada com sucesso."});
   sleep(0.5);
 }

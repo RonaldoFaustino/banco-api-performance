@@ -1,13 +1,14 @@
 // Import the http module to make HTTP requests. From this point, you can use `http` methods to make HTTP requests.
 import http from 'k6/http';
 import { check } from 'k6';
+import { baseUrl } from '../utils/variaveis.js';
 
 const postLogin = JSON.parse(open('../fixtures/postLogin.json'))
 
 export function obterToken(){
     
      // Make a GET request to the target URL
-      const url = 'http://localhost:3000/login';
+      const url = baseUrl() + '/login';
       
       const payload = JSON.stringify(postLogin)
           
